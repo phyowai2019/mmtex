@@ -238,6 +238,14 @@
 
     <div class="waveform" id="waveform"></div>
 
+    <div style="margin-bottom:12px;">
+      <select id="lang-select" style="background:#1a1d27;color:#e8eaf0;border:1px solid #2e3248;border-radius:8px;padding:6px 12px;font-size:0.85rem;font-family:'Noto Sans Myanmar',sans-serif;cursor:pointer;">
+        <option value="my-MM">🇲🇲 မြန်မာဘာသာ (my-MM)</option>
+        <option value="my">🇲🇲 မြန်မာ (my)</option>
+        <option value="en-US">🇺🇸 English (US)</option>
+        <option value="">🌐 Auto</option>
+      </select>
+    </div>
     <button class="btn-record" id="btnRecord">🎙️</button>
     <div class="btn-hint" id="btnHint">နှိပ်ပြီး စပြောပါ</div>
 
@@ -329,7 +337,8 @@
 
   function setupRecognition() {
     recognition = new SpeechRecognition();
-    recognition.lang = 'my-MM';
+    const langSelect = document.getElementById('lang-select');
+    recognition.lang = langSelect ? langSelect.value : 'my-MM';
     recognition.continuous = true;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
